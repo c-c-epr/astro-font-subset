@@ -14,6 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Cache Font
+        id: cache-font
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            example/minimum/.astro/font-packs
+            example/starlight/.astro/font-packs
+          key: font-${{ hashFiles('example/**') }}
+          restore-keys: |
+            font-
       - uses: pnpm/setup@v3.2.0
         with:
           cache: true
