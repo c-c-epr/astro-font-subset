@@ -1,0 +1,3 @@
+The character frequency list in src/frequency-chars.mjs is derived from the
+emfont project (https://github.com/elvisdragonmao/emfont), specifically
+src/_data/sql/words.sql, licensed under the Apache License 2.0.

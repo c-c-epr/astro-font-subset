@@ -1,0 +1,14 @@
+allowBuilds: {}
+
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude: []
+minimumReleaseAgeExcludePrune: true
+
+overrides: {}
+
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080 # 7 days
+trustPolicyExclude: []
+trustPolicyExcludePrune: true
+
+blockExoticSubdeps: true

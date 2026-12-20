@@ -1,0 +1,37 @@
+{
+  "name": "astro-font-subset",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/c-c-epr/astro-font-subset"
+  },
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "dependencies": {
+    "fontkit": "^3.1.1",
+    "subset-font": "^2.10.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.0"
+  }
+}
