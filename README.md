@@ -65,6 +65,14 @@ body {
 - `rare: false`：不切字頻表外字元，包數與 CSS 大減，罕字 fallback 到系統字型。
 - 可變字型用 `variationAxes` 固定軸值，例如 `{ wght: 700 }`。注意有些字型 wght 預設不是 400，不寫會切出錯誤字重。
 
+## 推薦參數
+
+|         字形          | packSize | rarePackSize |  授權   |
+| :-------------------: | :------: | :----------: | :-----: |
+|   jf open 粉圓 2.1    |    50    |     100      | OFL 1.1 |
+| Cubic 11 (俐方體11號) |   100    |     200      | OFL 1.1 |
+|         芫荽          |    25    |      50      | OFL 1.1 |
+
 ## 授權
 
 MIT。字頻表衍生自 emfont 專案（Apache-2.0），見 NOTICE。
