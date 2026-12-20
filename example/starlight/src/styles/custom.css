@@ -1,0 +1,11 @@
+:root {
+  --sl-font: var(--font-iansui);
+}
+
+.font-huninn {
+  font-family: var(--font-huninn);
+}
+
+.font-cubic {
+  font-family: var(--font-cubic);
+}

@@ -1,3 +1,6 @@
+packages:
+  - example/**
+
 allowBuilds: {}
 
 minimumReleaseAge: 1440

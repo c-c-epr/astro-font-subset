@@ -1,0 +1,39 @@
+---
+title: Astro Font Subset + Starlight
+description: 在 Starlight 文件站中依字頻載入字型子集。
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+將 `astro-font-subset` 加入 Astro integrations 後，字型會在 production build 時依字頻切成小包。Starlight 的文件頁面可直接使用字型 CSS 變數。
+
+## 字型示範
+
+<CardGrid>
+  <Card title="芫荽">使用預設字型的文件內容。</Card>
+  <Card title="粉圓">
+    <span class="font-huninn">這段文字使用 jf-openhuninn 粉圓體。</span>
+  </Card>
+  <Card title="俐方體">
+    <span class="font-cubic">這段文字使用 Cubic 11 俐方體。</span>
+  </Card>
+</CardGrid>
+
+## 設定方式
+
+在 `astro.config.ts` 將 `fontSubset()` 與 Starlight 一起加入 integrations，然後用 `customCss` 指定全站字型：
+
+```ts
+starlight({
+  title: "Astro Font Subset",
+  customCss: ["./src/styles/custom.css"],
+});
+```
+
+```css
+:root {
+  --sl-font: var(--font-iansui);
+}
+```
+
+字型子集只在 production build 時產生；開發模式會直接使用原始字型。

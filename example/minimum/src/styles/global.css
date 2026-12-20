@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  font-family: var(--font-iansui);
+  line-height: 1.8;
+}
+
+main {
+  max-width: 40rem;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.huninn {
+  font-family: var(--font-huninn);
+}
+
+.cubic {
+  font-family: var(--font-cubic);
+}

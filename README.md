@@ -53,6 +53,11 @@ body {
 
 在 dev 模式時會直接用完整字型不切包；build 時切包，並快取在 `.astro/font-packs/`，第二次 build 只切有變的包。
 
+## 範例
+
+- [最小 Astro 範例](./example/minimum/)
+- [Starlight 文件站範例](./example/starlight/)
+
 ## 參數怎麼選
 
 - `packSize`：符號與常用字每包字數。glyph 越貴（bytes/字越高）包要越小。粉圓約 190 bytes/字，用 50；點陣字約 42 bytes/字，用 100。
