@@ -1,5 +1,7 @@
 # Astro Font Subset
 
+![](https://shields.io/npm/v/astro-font-subset/latest?style=for-the-badge&color=green)
+
 把整支 CJK 字型在 build 時依字頻切成小包 woff2，用 `unicode-range` 讓瀏覽器只下載頁面文字命中的包。包檔名帶 hash、頁面間共用快取，不掃描內容，任何文字（包含之後新增、使用者輸入）都涵蓋得到。
 
 Astro 內建 Fonts API 的 local provider 只會把字型檔原封不動註冊成 `@font-face`，不會切 glyph；`<Font>` 元件又把 CSS inline 進每頁 HTML，幾百條 `@font-face` 會撐爆每頁。這個 integration 繞過 Fonts API：產一份全站共用的外部 CSS，字型包經 Vite asset pipeline 進 `dist/_astro/`。
