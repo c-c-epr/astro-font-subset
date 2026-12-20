@@ -9,6 +9,12 @@ Astro 內建 Fonts API 的 local provider 只會把字型檔原封不動註冊�
 ## 安裝
 
 ```bash
+npx astro add astro-font-subset
+```
+
+也可以只安裝套件：
+
+```bash
 npm install astro-font-subset
 ```
 

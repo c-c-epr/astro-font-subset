@@ -7,7 +7,14 @@
     "type": "git",
     "url": "https://github.com/c-c-epr/astro-font-subset"
   },
-  "types": "./index.d.ts",
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "fonts",
+    "font-subset",
+    "woff2"
+  ],
+  "types": "./src/index.d.ts",
   "exports": {
     ".": {
       "types": "./src/index.d.ts",

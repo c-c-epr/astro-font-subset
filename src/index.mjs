@@ -83,6 +83,8 @@ export default function fontSubset(options) {
   const fonts = options?.fonts ?? [];
   let rootDir,
     isDev = false;
+  let buildAssets;
+  let logger;
   let cssPromise;
 
   async function generateCss() {
@@ -151,7 +153,7 @@ export default function fontSubset(options) {
           await writeFile(tmp, subset);
           await rename(tmp, outFile);
           if (++generated % 50 === 0)
-            console.log(
+            logger?.info(
               `[font-packs] ${font.name} ${weight}: ${generated}/${packs.length} packs`,
             );
           return rule;
@@ -159,7 +161,7 @@ export default function fontSubset(options) {
         css.push(
           ...(await runPool(tasks, Math.min(4, availableParallelism()))),
         );
-        console.log(
+        logger?.info(
           `[font-packs] ${font.name} ${weight}: ${charset.length} chars, ${packs.length} packs (${generated} generated, ${packs.length - generated} cached)`,
         );
       }
@@ -177,11 +179,22 @@ export default function fontSubset(options) {
       "astro:config:setup": ({
         config,
         command,
+        isRestart,
         updateConfig,
         injectScript,
+        addWatchFile,
+        logger: integrationLogger,
       }) => {
         rootDir = fileURLToPath(config.root);
         isDev = command === "dev";
+        buildAssets ??= config.build.assets;
+        logger = integrationLogger;
+        if (isRestart) cssPromise = undefined;
+        for (const font of fonts) {
+          for (const variant of font.variants) {
+            addWatchFile(path.resolve(rootDir, variant.src));
+          }
+        }
         const cssFile = path.join(rootDir, ".astro", "font-packs.css");
         const isFontCssId = (id) => {
           const pathname = id.split("?", 1)[0];
@@ -225,9 +238,9 @@ export default function fontSubset(options) {
                     });
                     if (font) {
                       const slug = font.name.replace(/[^\w-]+/g, "-");
-                      return `${config.build.assets}/font/${slug}/[name].[hash][extname]`;
+                      return `${buildAssets ?? config.build.assets}/font/${slug}/[name].[hash][extname]`;
                     }
-                    return `${config.build.assets}/[name].[hash][extname]`;
+                    return `${buildAssets ?? config.build.assets}/[name].[hash][extname]`;
                   },
                 },
               },
@@ -236,6 +249,10 @@ export default function fontSubset(options) {
         });
         // CSS 走 Vite 打包成外部檔案，所有頁面共用同一份、共用快取
         injectScript("page-ssr", `import ${JSON.stringify(VIRTUAL_ID)};`);
+      },
+      "astro:config:done": ({ config }) => {
+        rootDir = fileURLToPath(config.root);
+        buildAssets = config.build.assets;
       },
     },
   };
