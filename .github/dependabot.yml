@@ -5,7 +5,17 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: 01:23
+      time: "01:23"
+      timezone: Asia/Taipei
+
+  - package-ecosystem: npm
+    directories:
+      - example/minimum
+      - example/starlight
+    schedule:
+      interval: weekly
+      day: monday
+      time: "01:23"
       timezone: Asia/Taipei
 
   - package-ecosystem: github-actions
@@ -13,5 +23,5 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: 01:23
+      time: "01:23"
       timezone: Asia/Taipei
