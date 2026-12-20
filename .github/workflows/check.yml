@@ -15,4 +15,4 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile --prefer-offline
-      - run: pnpm format
+      - run: pnpm format:check
