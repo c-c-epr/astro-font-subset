@@ -1,3 +1,8 @@
 The character frequency list in src/frequency-chars.mjs is derived from the
 emfont project (https://github.com/elvisdragonmao/emfont), specifically
 src/_data/sql/words.sql, licensed under the Apache License 2.0.
+
+Additional characters and ordering references were supplemented from the
+jf7000 當務字集程式碼基底 (https://justfont.com/jf7000), published by justfont
+under the Creative Commons Attribution-ShareAlike 4.0 International license
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/

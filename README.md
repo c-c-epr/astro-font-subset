@@ -75,4 +75,6 @@ body {
 
 ## 授權
 
-MIT。字頻表衍生自 emfont 專案（Apache-2.0），見 NOTICE。
+MIT。
+
+字頻表保留 emfont 專案的原始常用字順序與字集基礎（Apache-2.0），並以 [jf7000 當務字集程式碼基底](https://justfont.com/jf7000) 補充字元。jf7000 採 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權，使用時須保留署名並以相同授權條款分享衍生內容。完整來源說明見 NOTICE。

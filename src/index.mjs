@@ -46,7 +46,7 @@ function toUnicodeRange(codePoints) {
   return ranges.join(",");
 }
 
-// 分包順序（同 emfont 的想法）：符號/拉丁 -> 字頻常用字 -> 其餘字元依 code point。
+// 分包順序：符號/拉丁 -> 字頻常用字 -> 其餘字元依 code point。
 // 字頻表外的字用較大的包：很少被命中，包數和 CSS 才不會爆。
 function assignPacks(charset, packSize, rarePackSize, includeRare = true) {
   const remaining = new Set(charset);
