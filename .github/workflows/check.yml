@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -16,3 +16,35 @@ jobs:
           cache: true
       - run: pnpm install --frozen-lockfile --prefer-offline
       - run: pnpm format:check
+
+  tag-release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Create and push release tag
+        shell: bash
+        run: |
+          message="$(git log -1 --pretty=%s)"
+
+          if [[ "$message" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            tag="$message"
+          else
+            echo "Commit subject is not a release version; skipping."
+            exit 0
+          fi
+
+          if git rev-parse "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists; skipping."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "$tag"
