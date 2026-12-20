@@ -43,7 +43,7 @@ export default defineConfig({
 });
 ```
 
-頁面不用放任何元件，直接用 CSS 變數：
+頁面不需放任何額外元件，可直接用 CSS 變數：
 
 ```css
 body {
@@ -51,7 +51,7 @@ body {
 }
 ```
 
-dev 模式直接用完整字型不切包；build 時切包，快取在 `.astro/font-packs/`，第二次 build 只切有變的包。
+在 dev 模式時會直接用完整字型不切包；build 時切包，並快取在 `.astro/font-packs/`，第二次 build 只切有變的包。
 
 ## 參數怎麼選
 
