@@ -75,7 +75,7 @@ body {
 
 ## 推薦參數
 
-|         字形          | packSize | rarePackSize |  授權   |
+|         字型          | packSize | rarePackSize |  授權   |
 | :-------------------: | :------: | :----------: | :-----: |
 |   jf open 粉圓 2.1    |    50    |     100      | OFL 1.1 |
 | Cubic 11 (俐方體11號) |   100    |     200      | OFL 1.1 |
