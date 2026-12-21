@@ -154,7 +154,7 @@ export default function fontSubset(options) {
           await rename(tmp, outFile);
           if (++generated % 50 === 0)
             logger?.info(
-              `[font-packs] ${font.name} ${weight}: ${generated}/${packs.length} packs`,
+              `${font.name} ${weight}: ${generated}/${packs.length} packs`,
             );
           return rule;
         });
@@ -162,7 +162,7 @@ export default function fontSubset(options) {
           ...(await runPool(tasks, Math.min(4, availableParallelism()))),
         );
         logger?.info(
-          `[font-packs] ${font.name} ${weight}: ${charset.length} chars, ${packs.length} packs (${generated} generated, ${packs.length - generated} cached)`,
+          `${font.name} ${weight}: ${charset.length} chars, ${packs.length} packs (${generated} generated, ${packs.length - generated} cached)`,
         );
       }
       const fallbacks = font.fallbacks ?? ["sans-serif"];
