@@ -1,5 +1,12 @@
-pnpm-lock.yaml
-pnpm-workspace.yaml
+# Dependencies
+node_modules/
 
-**/dist/**
-**/.astro/**
+# Generated files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+.astro/
+coverage/
