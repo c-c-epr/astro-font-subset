@@ -12,7 +12,9 @@ import * as fontkit from "fontkit";
 import subsetFont from "subset-font";
 import { FREQUENCY_CHARS } from "./frequency-chars.mjs";
 
-const VIRTUAL_ID = "virtual:font-packs.css";
+const NAME = "font-subset";
+
+const VIRTUAL_ID = `virtual:${NAME}.css`;
 
 function chunk(array, size) {
   const out = [];
@@ -88,7 +90,7 @@ export default function fontSubset(options) {
   let cssPromise;
 
   async function generateCss() {
-    const cacheDir = path.join(rootDir, ".astro", "font-packs");
+    const cacheDir = path.join(rootDir, ".astro", NAME);
     const css = [];
     for (const font of fonts) {
       const slug = font.name.replace(/[^\w-]+/g, "-");
@@ -141,7 +143,7 @@ export default function fontSubset(options) {
           const fileName = `${slug}-${weight}-${style}-${String(i).padStart(3, "0")}-${hash}.woff2`;
           const outFile = path.join(cacheDir, fileName);
           const rule =
-            `@font-face{font-family:"${font.name}";src:url("./font-packs/${fileName}") format("woff2");` +
+            `@font-face{font-family:"${font.name}";src:url("./${NAME}/${fileName}") format("woff2");` +
             `font-weight:${weight};font-style:${style};font-display:${font.display ?? "swap"};` +
             `unicode-range:${toUnicodeRange(pack)}}`;
           if (existsSync(outFile)) return rule;
@@ -174,7 +176,7 @@ export default function fontSubset(options) {
   }
 
   return {
-    name: "font-packs",
+    name: NAME,
     hooks: {
       "astro:config:setup": ({
         config,
@@ -195,7 +197,7 @@ export default function fontSubset(options) {
             addWatchFile(path.resolve(rootDir, variant.src));
           }
         }
-        const cssFile = path.join(rootDir, ".astro", "font-packs.css");
+        const cssFile = path.join(rootDir, ".astro", `${NAME}.css`);
         const isFontCssId = (id) => {
           const pathname = id.split("?", 1)[0];
           const filePath = pathname
@@ -203,7 +205,7 @@ export default function fontSubset(options) {
             .replace(/^\/(?=[A-Za-z]:[\\/])/, "");
           return (
             pathname === VIRTUAL_ID ||
-            pathname === "/.astro/font-packs.css" ||
+            pathname === `/.astro/${NAME}.css` ||
             path.normalize(filePath) === cssFile
           );
         };
@@ -211,7 +213,7 @@ export default function fontSubset(options) {
           vite: {
             plugins: [
               {
-                name: "font-packs",
+                name: NAME,
                 resolveId(id) {
                   // 給虛擬 CSS 一個真實路徑形狀的 id，裡面的相對 url 才能被 Vite 解析成 asset
                   if (isFontCssId(id)) return cssFile;

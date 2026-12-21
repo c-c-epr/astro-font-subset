@@ -59,7 +59,7 @@ body {
 }
 ```
 
-在 dev 模式時會直接用完整字型不切包；build 時切包，並快取在 `.astro/font-packs/`，第二次 build 只切有變的包。
+在 dev 模式時會直接用完整字型不切包；build 時切包，並快取在 `.astro/font-subset/`，第二次 build 只切有變的包。
 
 ## 範例
 
