@@ -10,8 +10,9 @@ updates:
 
   - package-ecosystem: npm
     directories:
-      - example/minimum
-      - example/starlight
+      - test/minimum-v7
+      - test/minimum-latest
+      - test/starlight
     schedule:
       interval: weekly
       day: monday
