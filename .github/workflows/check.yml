@@ -33,3 +33,4 @@ jobs:
           - run: pnpm --filter minimum-latest build
           - run: pnpm --filter minimum-v7 build
           - run: pnpm --filter starlight-example build
+      - run: pnpm --filter astro-font-subset publish --no-git-checks --dry-run

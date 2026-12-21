@@ -1,43 +1,15 @@
 {
-  "name": "astro-font-subset",
-  "version": "0.2.1",
+  "name": "root",
+  "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "license": "MIT",
-  "repository": "github:c-c-epr/astro-font-subset",
-  "keywords": [
-    "astro",
-    "astro-integration",
-    "fonts",
-    "font-subset",
-    "woff2"
-  ],
-  "types": "./src/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.mjs"
-    }
-  },
-  "files": [
-    "src",
-    "README.md",
-    "LICENSE",
-    "NOTICE"
-  ],
   "scripts": {
     "format": "prettier . --write",
     "format:check": "prettier . --check"
   },
-  "dependencies": {
-    "fontkit": "^3.1.1",
-    "subset-font": "^2.10.0"
-  },
   "devDependencies": {
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
-  },
-  "peerDependencies": {
-    "astro": "^7.0.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

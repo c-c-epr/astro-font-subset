@@ -92,4 +92,4 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile --prefer-offline
-      - run: pnpm publish --no-git-checks
+      - run: pnpm --filter astro-font-subset publish --no-git-checks

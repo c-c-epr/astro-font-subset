@@ -187,6 +187,15 @@ overrides:
 importers:
 
   .:
+    devDependencies:
+      prettier:
+        specifier: ^3.10.3
+        version: 3.10.3
+      prettier-plugin-astro:
+        specifier: ^1.1.2
+        version: 1.1.2(prettier@3.10.3)
+
+  packages/astro-font-subset:
     dependencies:
       astro:
         specifier: ^7.0.0
@@ -197,13 +206,6 @@ importers:
       subset-font:
         specifier: ^2.10.0
         version: 2.10.0
-    devDependencies:
-      prettier:
-        specifier: ^3.10.3
-        version: 3.10.3
-      prettier-plugin-astro:
-        specifier: ^1.1.2
-        version: 1.1.2(prettier@3.10.3)
 
   test/minimum-latest:
     dependencies:
@@ -212,7 +214,7 @@ importers:
         version: 7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       astro-font-subset:
         specifier: workspace:*
-        version: link:../..
+        version: link:../../packages/astro-font-subset
 
   test/minimum-v7:
     dependencies:
@@ -221,7 +223,7 @@ importers:
         version: 7.0.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@types/node@26.6.12)(yaml@2.9.1)
       astro-font-subset:
         specifier: workspace:*
-        version: link:../..
+        version: link:../../packages/astro-font-subset
 
   test/starlight:
     dependencies:
@@ -233,7 +235,7 @@ importers:
         version: 7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       astro-font-subset:
         specifier: workspace:*
-        version: link:../..
+        version: link:../../packages/astro-font-subset
 
 packages:
 
