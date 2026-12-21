@@ -12,7 +12,7 @@ export const fontConfig = fontSubset({
         {
           weight: 400,
           style: "normal",
-          src: "../fonts/Iansui-Regular.ttf",
+          src: "../fonts/iansui.ttf",
         },
       ],
     },
@@ -26,7 +26,7 @@ export const fontConfig = fontSubset({
         {
           weight: 400,
           style: "normal",
-          src: "../fonts/jf-openhuninn-2.1.ttf",
+          src: "../fonts/huninn.ttf",
         },
       ],
     },
@@ -40,7 +40,7 @@ export const fontConfig = fontSubset({
         {
           weight: 400,
           style: "normal",
-          src: "../fonts/Cubic_11.ttf",
+          src: "../fonts/cubic_11.ttf",
         },
       ],
     },
