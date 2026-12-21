@@ -19,9 +19,10 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: |
-            example/minimum/.astro/font-packs
-            example/starlight/.astro/font-packs
-          key: font-${{ hashFiles('example/**') }}
+            test/minimum-latest/.astro/font-packs
+            test/minimum-v7/.astro/font-packs
+            test/starlight/.astro/font-packs
+          key: font-${{ hashFiles('packages/astro-font-subset/**','test/**') }}
           restore-keys: |
             font-
       - uses: pnpm/setup@v3.2.0
