@@ -34,7 +34,7 @@ jobs:
             exit 0
           fi
 
-          package_version="$(node -p "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")"
+          package_version="$(node -p "JSON.parse(require('fs').readFileSync('packages/astro-font-subset/package.json', 'utf8')).version")"
           tag="$message"
 
           if [[ "$package_version" != "${tag#v}" ]]; then
