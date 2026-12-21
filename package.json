@@ -39,7 +39,7 @@
     "prettier": "^3.10.3"
   },
   "peerDependencies": {
-    "astro": "^7.5.0"
+    "astro": "^7.0.0"
   },
   "packageManager": "pnpm@12.30.1"
 }
