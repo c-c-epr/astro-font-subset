@@ -8,17 +8,6 @@ updates:
       time: "01:23"
       timezone: Asia/Taipei
 
-  - package-ecosystem: npm
-    directories:
-      - test/minimum-v7
-      - test/minimum-latest
-      - test/starlight
-    schedule:
-      interval: weekly
-      day: monday
-      time: "01:23"
-      timezone: Asia/Taipei
-
   - package-ecosystem: github-actions
     directory: /
     schedule:
