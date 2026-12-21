@@ -1,7 +1,54 @@
 import { defineConfig } from "astro/config";
 
-import { fontConfig } from "./font.config.ts";
+import fontSubset from "astro-font-subset";
 
 export default defineConfig({
-  integrations: [fontConfig],
+  integrations: [
+    fontSubset({
+      fonts: [
+        {
+          name: "Iansui",
+          cssVariable: "--font-iansui",
+          fallbacks: ["DFKai-SB", "BiauKai", "serif"],
+          packSize: 25,
+          rarePackSize: 50,
+          variants: [
+            {
+              weight: 400,
+              style: "normal",
+              src: "../fonts/iansui.ttf",
+            },
+          ],
+        },
+        {
+          name: "jf-openhuninn",
+          cssVariable: "--font-huninn",
+          fallbacks: ['"Microsoft JhengHei"', "sans-serif"],
+          packSize: 50,
+          rarePackSize: 100,
+          variants: [
+            {
+              weight: 400,
+              style: "normal",
+              src: "../fonts/huninn.ttf",
+            },
+          ],
+        },
+        {
+          name: "Cubic 11",
+          cssVariable: "--font-cubic",
+          fallbacks: ["PingFang TC", '"Microsoft JhengHei"', "monospace"],
+          packSize: 100,
+          rarePackSize: 200,
+          variants: [
+            {
+              weight: 400,
+              style: "normal",
+              src: "../fonts/cubic_11.ttf",
+            },
+          ],
+        },
+      ],
+    }),
+  ],
 });
