@@ -214,6 +214,15 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  test/minimum-custom-frequency:
+    dependencies:
+      astro:
+        specifier: ^7.5.2
+        version: 7.5.2(@types/node@26.6.12)(yaml@2.9.1)
+      astro-font-subset:
+        specifier: workspace:*
+        version: link:../../packages/astro-font-subset
+
   test/minimum-latest:
     dependencies:
       astro:
