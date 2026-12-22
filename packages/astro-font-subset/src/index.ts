@@ -209,8 +209,14 @@ export default function fontSubset(
         css.push(
           ...(await runPool(tasks, Math.min(4, availableParallelism()))),
         );
+        const includedChars = packs.reduce(
+          (count, pack) => count + pack.length,
+          0,
+        );
+        const frequency = font.frequency ?? defaultFrequency;
+        const coverage = getFrequencyCoverage(charset, frequency);
         logger?.info(
-          `${font.name} ${weight}: ${charset.length} chars, ${packs.length} packs (${generated} generated, ${packs.length - generated} cached)`,
+          `${font.name} ${weight}: ${includedChars} chars, ${packs.length} packs (${generated} generated, ${packs.length - generated} cached), coverage: ${coverage.covered}/${coverage.total} (${coverage.percentage.toFixed(2)}%)`,
         );
       }
       const fallbacks = font.fallbacks ?? ["sans-serif"];
