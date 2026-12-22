@@ -10,7 +10,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as fontkit from "fontkit";
 import subsetFont from "subset-font";
-import { FREQUENCY_CHARS } from "./frequency-chars.mjs";
+import { defaultFrequency } from "./default-frequency.js";
+export { defaultFrequency } from "./default-frequency.js";
 import type { AstroIntegration } from "astro";
 
 export interface FontVariant {
@@ -21,6 +22,8 @@ export interface FontVariant {
   variationAxes?: Record<string, number>;
 }
 
+export type FontFrequency = string | readonly string[];
+
 export interface FontDefinition {
   name: string;
   cssVariable: string;
@@ -30,6 +33,7 @@ export interface FontDefinition {
   rare?: boolean;
   display?: string;
   variants: FontVariant[];
+  frequency?: FontFrequency;
 }
 
 export interface FontSubsetOptions {
@@ -79,6 +83,7 @@ function assignPacks(
   packSize: number,
   rarePackSize: number,
   includeRare = true,
+  frequency: string | readonly string[] = defaultFrequency,
 ): number[][] {
   const remaining = new Set(charset);
   const take = (codePoints: number[]) =>
@@ -88,8 +93,10 @@ function assignPacks(
       .filter((cp) => cp < 0x3000 || (cp >= 0xff00 && cp <= 0xffef))
       .sort((a, b) => a - b),
   );
+  const frequencyChars =
+    typeof frequency === "string" ? frequency : frequency.join("");
   const frequent = take(
-    [...FREQUENCY_CHARS]
+    [...frequencyChars]
       .map((ch) => ch.codePointAt(0))
       .filter((cp): cp is number => cp !== undefined),
   );
@@ -162,6 +169,7 @@ export default function fontSubset(
           font.packSize ?? 100,
           font.rarePackSize ?? 200,
           font.rare !== false,
+          font.frequency ?? defaultFrequency,
         );
         const fontBuffer = await readFile(srcPath);
         const fontHash = createHash("sha256")

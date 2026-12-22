@@ -37,6 +37,7 @@ export default defineConfig({
           fallbacks: ["PingFang TC", "Microsoft JhengHei", "sans-serif"],
           packSize: 50,
           rarePackSize: 100,
+          frequency: ["只有這些字會被當作常用"],
           variants: [
             {
               weight: 400,
@@ -70,6 +71,7 @@ body {
 
 - `packSize`：符號與常用字每包字數。glyph 越貴（bytes/字越高）包要越小。粉圓約 190 bytes/字，用 50；點陣字約 42 bytes/字，用 100。
 - `rarePackSize`：字頻表外字元的包大小，預設 200。字集很大的字型（四萬字以上）罕字會讓包數和 CSS 爆炸。
+- `frequency`：自訂常用字順序，可傳字串或字串陣列，預設使用套件內建字頻。陣列會依序合併。
 - `rare: false`：不切字頻表外字元，包數與 CSS 大減，罕字 fallback 到系統字型。
 - 可變字型用 `variationAxes` 固定軸值，例如 `{ wght: 700 }`。注意有些字型 wght 預設不是 400，不寫會切出錯誤字重。
 
