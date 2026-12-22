@@ -11,21 +11,45 @@ import { fileURLToPath } from "node:url";
 import * as fontkit from "fontkit";
 import subsetFont from "subset-font";
 import { FREQUENCY_CHARS } from "./frequency-chars.mjs";
+import type { AstroIntegration } from "astro";
+
+export interface FontVariant {
+  src: string;
+  weight?: number;
+  style?: string;
+  fontIndex?: number;
+  variationAxes?: Record<string, number>;
+}
+
+export interface FontDefinition {
+  name: string;
+  cssVariable: string;
+  fallbacks?: string[];
+  packSize?: number;
+  rarePackSize?: number;
+  rare?: boolean;
+  display?: string;
+  variants: FontVariant[];
+}
+
+export interface FontSubsetOptions {
+  fonts?: FontDefinition[];
+}
 
 const NAME = "font-subset";
 
 const VIRTUAL_ID = `virtual:${NAME}.css`;
 
-function chunk(array, size) {
-  const out = [];
+function chunk<T>(array: T[], size: number): T[][] {
+  const out: T[][] = [];
   for (let i = 0; i < array.length; i += size)
     out.push(array.slice(i, i + size));
   return out;
 }
 
-function toUnicodeRange(codePoints) {
+function toUnicodeRange(codePoints: number[]): string {
   const points = [...codePoints].sort((a, b) => a - b);
-  const ranges = [];
+  const ranges: string[] = [];
   let start = points[0],
     prev = points[0];
   for (const cp of points.slice(1)) {
@@ -50,15 +74,25 @@ function toUnicodeRange(codePoints) {
 
 // 分包順序：符號/拉丁 -> 字頻常用字 -> 其餘字元依 code point。
 // 字頻表外的字用較大的包：很少被命中，包數和 CSS 才不會爆。
-function assignPacks(charset, packSize, rarePackSize, includeRare = true) {
+function assignPacks(
+  charset: number[],
+  packSize: number,
+  rarePackSize: number,
+  includeRare = true,
+): number[][] {
   const remaining = new Set(charset);
-  const take = (codePoints) => codePoints.filter((cp) => remaining.delete(cp));
+  const take = (codePoints: number[]) =>
+    codePoints.filter((cp) => remaining.delete(cp));
   const symbols = take(
     [...charset]
       .filter((cp) => cp < 0x3000 || (cp >= 0xff00 && cp <= 0xffef))
       .sort((a, b) => a - b),
   );
-  const frequent = take([...FREQUENCY_CHARS].map((ch) => ch.codePointAt(0)));
+  const frequent = take(
+    [...FREQUENCY_CHARS]
+      .map((ch) => ch.codePointAt(0))
+      .filter((cp): cp is number => cp !== undefined),
+  );
   const rare = includeRare ? [...remaining].sort((a, b) => a - b) : [];
   return [
     ...chunk(symbols, packSize),
@@ -67,7 +101,10 @@ function assignPacks(charset, packSize, rarePackSize, includeRare = true) {
   ].filter((pack) => pack.length > 0);
 }
 
-async function runPool(tasks, concurrency) {
+async function runPool<T>(
+  tasks: Array<() => Promise<T>>,
+  concurrency: number,
+): Promise<T[]> {
   const results = new Array(tasks.length);
   let index = 0;
   await Promise.all(
@@ -81,12 +118,14 @@ async function runPool(tasks, concurrency) {
   return results;
 }
 
-export default function fontSubset(options) {
+export default function fontSubset(
+  options?: FontSubsetOptions,
+): AstroIntegration {
   const fonts = options?.fonts ?? [];
-  let rootDir,
-    isDev = false;
-  let buildAssets;
-  let logger;
+  let rootDir = "";
+  let isDev = false;
+  let buildAssets: string | undefined;
+  let logger: { info(message: string): void } | undefined;
   let cssPromise;
 
   async function generateCss() {
@@ -115,10 +154,9 @@ export default function fontSubset(options) {
           continue;
         }
         const opened = fontkit.openSync(srcPath);
-        const face = opened.fonts
-          ? opened.fonts[variant.fontIndex ?? 0]
-          : opened;
-        const charset = face.characterSet.filter((cp) => cp > 0);
+        const face =
+          "fonts" in opened ? opened.fonts[variant.fontIndex ?? 0] : opened;
+        const charset = face.characterSet.filter((cp: number) => cp > 0);
         const packs = assignPacks(
           charset,
           font.packSize ?? 100,
@@ -198,7 +236,7 @@ export default function fontSubset(options) {
           }
         }
         const cssFile = path.join(rootDir, ".astro", `${NAME}.css`);
-        const isFontCssId = (id) => {
+        const isFontCssId = (id: string) => {
           const pathname = id.split("?", 1)[0];
           const filePath = pathname
             .replace(/^\/@fs\//, "")
