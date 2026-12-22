@@ -25,6 +25,7 @@ jobs:
           path: |
             test/minimum-latest/.astro/font-subset
             test/minimum-v7/.astro/font-subset
+            test/minimum-custom-frequency/.astro/font-subset
             test/starlight/.astro/font-subset
           key: font-${{ hashFiles('packages/astro-font-subset/**','test/**') }}
           restore-keys: |
