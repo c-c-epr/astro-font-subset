@@ -51,6 +51,30 @@ function chunk<T>(array: T[], size: number): T[][] {
   return out;
 }
 
+function getFrequencyCoverage(
+  charset: number[],
+  frequency: string | readonly string[],
+): { covered: number; total: number; percentage: number } {
+  const frequencyChars =
+    typeof frequency === "string" ? frequency : frequency.join("");
+  const frequencyCodePoints = new Set(
+    [...frequencyChars]
+      .map((char) => char.codePointAt(0))
+      .filter((codePoint): codePoint is number => codePoint !== undefined),
+  );
+  const charsetCodePoints = new Set(charset);
+  const covered = [...frequencyCodePoints].filter((codePoint) =>
+    charsetCodePoints.has(codePoint),
+  ).length;
+  const total = frequencyCodePoints.size;
+
+  return {
+    covered,
+    total,
+    percentage: total === 0 ? 0 : (covered / total) * 100,
+  };
+}
+
 function toUnicodeRange(codePoints: number[]): string {
   const points = [...codePoints].sort((a, b) => a - b);
   const ranges: string[] = [];
