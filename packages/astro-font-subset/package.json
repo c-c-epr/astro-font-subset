@@ -3,7 +3,11 @@
   "version": "0.3.1",
   "type": "module",
   "license": "MIT",
-  "repository": "github:c-c-epr/astro-font-subset",
+  "repository": {
+    "url": "github:c-c-epr/astro-font-subset",
+    "directory": "packages/astro-font-subset"
+  },
+  "bugs": "https://github.com/c-c-epr/astro-font-subset/issues",
   "keywords": [
     "astro",
     "astro-integration",
