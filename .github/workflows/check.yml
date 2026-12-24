@@ -33,9 +33,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: test/*/.astro/font-subset
-          key: font-${{ hashFiles('packages/astro-font-subset/**','test/**') }}
-          restore-keys: |
-            font-
+          key: font-${{ hashFiles('packages/**/dist','test/**') }}
 
       - run: pnpm --filter "./test/*" build
 
