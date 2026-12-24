@@ -1,5 +1,17 @@
 # astro-font-subset
 
+## 0.4.0
+
+### Minor Changes
+
+- [`f746826`](https://github.com/c-c-epr/astro-font-subset/commit/f7468261d4bfdd9680e1e6371108242cdf4c55ca) [@c-c-epr](https://github.com/c-c-epr) - Remove the unsupported `fontIndex` variant option and consistently use face 0 for TTC and other font collections.
+
+### Patch Changes
+
+- [`7c9eb91`](https://github.com/c-c-epr/astro-font-subset/commit/7c9eb91e8a87863bab661536e5156f9b96daeec3) [@c-c-epr](https://github.com/c-c-epr) - Reject invalid `packSize` and `rarePackSize` values before font pack generation and add unit coverage for pack-size validation.
+- Updated dependencies [[`b8708df`](https://github.com/c-c-epr/astro-font-subset/commit/b8708df01b45d7db6d15d7773e7f713f6b7afbab)]:
+  - @astro-font-subset/jf7000@0.1.2
+
 ## 0.3.5
 
 ### Patch Changes

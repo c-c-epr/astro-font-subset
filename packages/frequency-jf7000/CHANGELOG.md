@@ -1,5 +1,13 @@
 # @astro-font-subset/jf7000
 
+## 0.1.2
+
+### Patch Changes
+
+- [`b8708df`](https://github.com/c-c-epr/astro-font-subset/commit/b8708df01b45d7db6d15d7773e7f713f6b7afbab) [@c-c-epr](https://github.com/c-c-epr) - Removed unused dependencies and upgraded TypeScript to 7.1.2.
+- Updated dependencies [[`7c9eb91`](https://github.com/c-c-epr/astro-font-subset/commit/7c9eb91e8a87863bab661536e5156f9b96daeec3), [`f746826`](https://github.com/c-c-epr/astro-font-subset/commit/f7468261d4bfdd9680e1e6371108242cdf4c55ca)]:
+  - astro-font-subset@0.4.0
+
 ## 0.1.1
 
 ### Patch Changes
