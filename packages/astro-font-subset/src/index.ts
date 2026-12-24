@@ -2,7 +2,6 @@
 // build 時把整支字型依字頻切成小包 woff2，產生一份帶 unicode-range 的外部 CSS；
 // 瀏覽器只下載頁面文字命中的包，包檔名帶 hash，頁面之間共用快取。
 // 不掃描內容：任何文字（包含之後新增、使用者輸入）都涵蓋得到。
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
@@ -10,6 +9,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as fontkit from "fontkit";
 import subsetFont from "subset-font";
+import {
+  assignPacks,
+  createFontHash,
+  createPackHash,
+  getFrequencyCoverage,
+  toUnicodeRange,
+} from "./font-utils.js";
 import { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
 export { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
 import type { AstroIntegration } from "astro";
@@ -43,16 +49,6 @@ const NAME = "font-subset";
 
 const VIRTUAL_ID = `virtual:${NAME}.css`;
 
-function chunk<T>(array: T[], size: number): T[][] {
-  if (!Number.isInteger(size) || size <= 0) {
-    throw new RangeError("Pack size must be a positive integer.");
-  }
-  const out: T[][] = [];
-  for (let i = 0; i < array.length; i += size)
-    out.push(array.slice(i, i + size));
-  return out;
-}
-
 function validatePackSize(
   fontName: string,
   optionName: "packSize" | "rarePackSize",
@@ -63,87 +59,6 @@ function validatePackSize(
       `Font "${fontName}" option "${optionName}" must be a positive integer.`,
     );
   }
-}
-
-function getFrequencyCoverage(
-  charset: number[],
-  frequency: string | readonly string[],
-): { covered: number; total: number; percentage: number } {
-  const frequencyChars =
-    typeof frequency === "string" ? frequency : frequency.join("");
-  const frequencyCodePoints = new Set(
-    [...frequencyChars]
-      .map((char) => char.codePointAt(0))
-      .filter((codePoint): codePoint is number => codePoint !== undefined),
-  );
-  const charsetCodePoints = new Set(charset);
-  const covered = [...frequencyCodePoints].filter((codePoint) =>
-    charsetCodePoints.has(codePoint),
-  ).length;
-  const total = frequencyCodePoints.size;
-
-  return {
-    covered,
-    total,
-    percentage: total === 0 ? 0 : (covered / total) * 100,
-  };
-}
-
-function toUnicodeRange(codePoints: number[]): string {
-  const points = [...codePoints].sort((a, b) => a - b);
-  const ranges: string[] = [];
-  let start = points[0],
-    prev = points[0];
-  for (const cp of points.slice(1)) {
-    if (cp === prev + 1) {
-      prev = cp;
-      continue;
-    }
-    ranges.push(
-      start === prev
-        ? `U+${start.toString(16)}`
-        : `U+${start.toString(16)}-${prev.toString(16)}`,
-    );
-    start = prev = cp;
-  }
-  ranges.push(
-    start === prev
-      ? `U+${start.toString(16)}`
-      : `U+${start.toString(16)}-${prev.toString(16)}`,
-  );
-  return ranges.join(",");
-}
-
-// 分包順序：符號/拉丁 -> 字頻常用字 -> 其餘字元依 code point。
-// 字頻表外的字用較大的包：很少被命中，包數和 CSS 才不會爆。
-function assignPacks(
-  charset: number[],
-  packSize: number,
-  rarePackSize: number,
-  includeRare = true,
-  frequency: string | readonly string[] = defaultFrequency,
-): number[][] {
-  const remaining = new Set(charset);
-  const take = (codePoints: number[]) =>
-    codePoints.filter((cp) => remaining.delete(cp));
-  const symbols = take(
-    [...charset]
-      .filter((cp) => cp < 0x3000 || (cp >= 0xff00 && cp <= 0xffef))
-      .sort((a, b) => a - b),
-  );
-  const frequencyChars =
-    typeof frequency === "string" ? frequency : frequency.join("");
-  const frequent = take(
-    [...frequencyChars]
-      .map((ch) => ch.codePointAt(0))
-      .filter((cp): cp is number => cp !== undefined),
-  );
-  const rare = includeRare ? [...remaining].sort((a, b) => a - b) : [];
-  return [
-    ...chunk(symbols, packSize),
-    ...chunk(frequent, packSize),
-    ...chunk(rare, rarePackSize),
-  ].filter((pack) => pack.length > 0);
 }
 
 async function runPool<T>(
@@ -213,20 +128,12 @@ export default function fontSubset(
           font.frequency ?? defaultFrequency,
         );
         const fontBuffer = await readFile(srcPath);
-        const fontHash = createHash("sha256")
-          .update(fontBuffer)
-          .digest("hex")
-          .slice(0, 8);
+        const fontHash = createFontHash(fontBuffer);
         await mkdir(cacheDir, { recursive: true });
         let generated = 0;
         const tasks = packs.map((pack, i) => async () => {
           const chars = pack.map((cp) => String.fromCodePoint(cp)).join("");
-          const hash = createHash("sha256")
-            .update(fontHash)
-            .update(chars)
-            .update(JSON.stringify(variant.variationAxes ?? {}))
-            .digest("hex")
-            .slice(0, 8);
+          const hash = createPackHash(fontHash, chars, variant.variationAxes);
           const fileName = `${slug}-${weight}-${style}-${String(i).padStart(3, "0")}-${hash}.woff2`;
           const outFile = path.join(cacheDir, fileName);
           const rule =
