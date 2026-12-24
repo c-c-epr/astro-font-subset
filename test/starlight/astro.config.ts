@@ -17,7 +17,7 @@ export default defineConfig({
             {
               weight: 400,
               style: "normal",
-              src: "../fonts/iansui.ttf",
+              src: "../../.fonts/iansui.ttf",
             },
           ],
         },
@@ -31,7 +31,7 @@ export default defineConfig({
             {
               weight: 400,
               style: "normal",
-              src: "../fonts/huninn.ttf",
+              src: "../../.fonts/huninn.ttf",
             },
           ],
         },
@@ -45,7 +45,7 @@ export default defineConfig({
             {
               weight: 400,
               style: "normal",
-              src: "../fonts/cubic_11.ttf",
+              src: "../../.fonts/cubic_11.ttf",
             },
           ],
         },

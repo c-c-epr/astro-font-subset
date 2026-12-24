@@ -29,7 +29,7 @@ export default defineConfig({
             {
               weight: 400,
               style: "normal",
-              src: "../fonts/cubic_11.ttf",
+              src: "../../.fonts/cubic_11.ttf",
             },
           ],
         },
