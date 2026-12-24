@@ -16,6 +16,11 @@ import {
   getFrequencyCoverage,
   toUnicodeRange,
 } from "./font-utils.js";
+import {
+  createFontFaceRule,
+  createRootFontRule,
+  validateFontCssDefinition,
+} from "./css-utils.js";
 import { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
 export { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
 import type { AstroIntegration } from "astro";
@@ -85,6 +90,7 @@ export default function fontSubset(
   for (const font of fonts) {
     validatePackSize(font.name, "packSize", font.packSize);
     validatePackSize(font.name, "rarePackSize", font.rarePackSize);
+    validateFontCssDefinition(font);
   }
   let rootDir = "";
   let isDev = false;
@@ -107,13 +113,15 @@ export default function fontSubset(
             .relative(path.join(rootDir, ".astro"), srcPath)
             .split(path.sep)
             .join("/");
-          const variation = variant.variationAxes
-            ? `font-variation-settings:${Object.entries(variant.variationAxes)
-                .map(([a, v]) => `"${a}" ${v}`)
-                .join(",")};`
-            : "";
           css.push(
-            `@font-face{font-family:"${font.name}";src:url("./${rel}");font-weight:${weight};font-style:${style};font-display:${font.display ?? "swap"};${variation}}`,
+            createFontFaceRule({
+              familyName: font.name,
+              src: `./${rel}`,
+              weight,
+              style,
+              display: font.display ?? "swap",
+              variationAxes: variant.variationAxes,
+            }),
           );
           continue;
         }
@@ -136,10 +144,16 @@ export default function fontSubset(
           const hash = createPackHash(fontHash, chars, variant.variationAxes);
           const fileName = `${slug}-${weight}-${style}-${String(i).padStart(3, "0")}-${hash}.woff2`;
           const outFile = path.join(cacheDir, fileName);
-          const rule =
-            `@font-face{font-family:"${font.name}";src:url("./${NAME}/${fileName}") format("woff2");` +
-            `font-weight:${weight};font-style:${style};font-display:${font.display ?? "swap"};` +
-            `unicode-range:${toUnicodeRange(pack)}}`;
+          const rule = createFontFaceRule({
+            familyName: font.name,
+            src: `./${NAME}/${fileName}`,
+            weight,
+            style,
+            display: font.display ?? "swap",
+            variationAxes: variant.variationAxes,
+            format: "woff2",
+            unicodeRange: toUnicodeRange(pack),
+          });
           if (existsSync(outFile)) return rule;
           const subset = await subsetFont(fontBuffer, chars, {
             targetFormat: "woff2",
@@ -167,9 +181,12 @@ export default function fontSubset(
           `${font.name} ${weight}: ${includedChars} chars, ${packs.length} packs (${generated} generated, ${packs.length - generated} cached), coverage: ${coverage.covered}/${coverage.total} (${coverage.percentage.toFixed(2)}%)`,
         );
       }
-      const fallbacks = font.fallbacks ?? ["sans-serif"];
       css.push(
-        `:root{${font.cssVariable}:"${font.name}",${fallbacks.join(",")}}`,
+        createRootFontRule(
+          font.cssVariable,
+          font.name,
+          font.fallbacks ?? ["sans-serif"],
+        ),
       );
     }
     return css.join("\n");
