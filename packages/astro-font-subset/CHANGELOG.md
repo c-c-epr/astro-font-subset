@@ -1,5 +1,15 @@
 # astro-font-subset
 
+## 0.4.1
+
+### Patch Changes
+
+- [`6e05eff`](https://github.com/c-c-epr/astro-font-subset/commit/6e05eff92bfe009faaef3b68701504fe488bdc44) [@c-c-epr](https://github.com/c-c-epr) - Add focused unit coverage for font pack assignment, Unicode ranges, frequency coverage, and cache hashing.
+
+- [`d5e611e`](https://github.com/c-c-epr/astro-font-subset/commit/d5e611e32b1f8178a5a70c54e321a6f79ddea438) [@c-c-epr](https://github.com/c-c-epr) - Escape font family and source URL values in generated CSS, and reject invalid CSS configuration values.
+- Updated dependencies [[`fb5da63`](https://github.com/c-c-epr/astro-font-subset/commit/fb5da639262daf58da76d2d7c8f16082dea17e83)]:
+  - @astro-font-subset/jf7000@0.1.3
+
 ## 0.4.0
 
 ### Minor Changes

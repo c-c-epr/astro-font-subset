@@ -1,5 +1,11 @@
 # @astro-font-subset/jf7000
 
+## 0.1.3
+
+### Patch Changes
+
+- [`fb5da63`](https://github.com/c-c-epr/astro-font-subset/commit/fb5da639262daf58da76d2d7c8f16082dea17e83) [@c-c-epr](https://github.com/c-c-epr) - Remove the unnecessary `astro-font-subset` peer dependency.
+
 ## 0.1.2
 
 ### Patch Changes
