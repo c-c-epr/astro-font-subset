@@ -221,7 +221,7 @@ importers:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
       astro-font-subset:
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/astro-font-subset
 
   test/minimum-latest:
@@ -230,7 +230,7 @@ importers:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
       astro-font-subset:
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/astro-font-subset
 
   test/minimum-v7:
@@ -239,7 +239,7 @@ importers:
         specifier: 7.4.7
         version: 7.4.7(@types/node@26.6.12)(yaml@2.9.1)
       astro-font-subset:
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/astro-font-subset
 
   test/starlight:
@@ -251,7 +251,7 @@ importers:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
       astro-font-subset:
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/astro-font-subset
 
 packages:

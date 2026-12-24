@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "astro": "7.4.7",
-    "astro-font-subset": "workspace:*"
+    "astro-font-subset": "workspace:^"
   }
 }
