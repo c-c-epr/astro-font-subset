@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/",
+  "baseBranch": "main",
+  "access": "public",
+  "format": "auto",
+  "changelog": [
+    "@changesets/changelog-github",
+    {
+      "repo": "c-c-epr/astro-font-subset"
+    }
+  ],
+  "commit": false,
+  "ignore": [],
+  "fixed": [],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "stagedPublishing": false
+}
