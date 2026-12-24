@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 
 import fontSubset from "astro-font-subset";
+import { jf7000Frequency } from "@astro-font-subset/jf7000";
 
 export default defineConfig({
   integrations: [
@@ -40,6 +41,7 @@ export default defineConfig({
           name: "Cubic 11",
           cssVariable: "--font-cubic",
           fallbacks: ["PingFang TC", '"Microsoft JhengHei"', "monospace"],
+          frequency: [jf7000Frequency],
           packSize: 100,
           rarePackSize: 200,
           variants: [

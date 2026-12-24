@@ -10,8 +10,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as fontkit from "fontkit";
 import subsetFont from "subset-font";
-import { defaultFrequency } from "./default-frequency.js";
-export { defaultFrequency } from "./default-frequency.js";
+import { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
+export { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
 import type { AstroIntegration } from "astro";
 
 export interface FontVariant {
