@@ -1,4 +1,4 @@
-name: Publish
+name: Release
 
 on:
   push:
@@ -8,88 +8,35 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   check:
     uses: ./.github/workflows/check.yml
 
-  validate:
+  release:
     needs: check
-    runs-on: ubuntu-latest
-    outputs:
-      release: ${{ steps.version.outputs.release }}
-      tag: ${{ steps.version.outputs.tag }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Validate release version
-        id: version
-        shell: bash
-        run: |
-          message="$(git log -1 --pretty=%s)"
-
-          if [[ ! "$message" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "release=false" >> "$GITHUB_OUTPUT"
-            echo "Commit subject is not a release version; skipping publish."
-            exit 0
-          fi
-
-          package_version="$(node -p "JSON.parse(require('fs').readFileSync('packages/astro-font-subset/package.json', 'utf8')).version")"
-          tag="$message"
-
-          if [[ "$package_version" != "${tag#v}" ]]; then
-            echo "::error::Commit version $tag does not match package.json version $package_version"
-            exit 1
-          fi
-
-          echo "release=true" >> "$GITHUB_OUTPUT"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-
-  tag:
-    needs: validate
-    if: needs.validate.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Create or verify release tag
-        env:
-          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
-        shell: bash
-        run: |
-          if git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}" >/dev/null 2>&1; then
-            tag_commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
-            if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
-              echo "::error::Tag $RELEASE_TAG already points to a different commit."
-              exit 1
-            fi
-            echo "Tag $RELEASE_TAG already points to this commit."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag "$RELEASE_TAG" "$GITHUB_SHA"
-          git push origin "$RELEASE_TAG"
-
-  publish:
-    needs:
-      - validate
-      - tag
-    if: needs.validate.outputs.release == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
+      pull-requests: write
       id-token: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ needs.validate.outputs.tag }}
+          fetch-depth: 0
       - uses: pnpm/setup@v3.2.0
         with:
           cache: true
       - run: pnpm install --frozen-lockfile --prefer-offline
-      - run: pnpm --filter astro-font-subset publish --no-git-checks
+      - run: pnpm build
+
+      - name: Create Release Pull Request or Publish
+        uses: changesets/action@v1.9.0
+        with:
+          version: pnpm run version
+          publish: pnpm run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
