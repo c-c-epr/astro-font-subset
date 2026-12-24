@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "build": "pnpm --filter \"./packages/*\" build"
   },
   "devDependencies": {
     "prettier": "^3.10.3",
