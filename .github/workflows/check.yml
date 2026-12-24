@@ -34,11 +34,11 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile --prefer-offline
-      - run: pnpm --filter astro-font-subset build
-      - parallel:
-          - run: pnpm format:check
-          - run: pnpm --filter minimum-latest build
-          - run: pnpm --filter minimum-v7 build
-          - run: pnpm --filter minimum-custom-frequency build
-          - run: pnpm --filter starlight-example build
+
+      - run: pnpm format:check
+
+      - run: pnpm build
+
+      - run: pnpm --filter "./test/*" build
+
       - run: pnpm --filter astro-font-subset publish --no-git-checks --dry-run
