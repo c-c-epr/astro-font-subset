@@ -18,18 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Cache Font
-        id: cache-font
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            test/minimum-latest/.astro/font-subset
-            test/minimum-v7/.astro/font-subset
-            test/minimum-custom-frequency/.astro/font-subset
-            test/starlight/.astro/font-subset
-          key: font-${{ hashFiles('packages/astro-font-subset/**','test/**') }}
-          restore-keys: |
-            font-
+
       - uses: pnpm/setup@v3.2.0
         with:
           cache: true
@@ -38,6 +27,15 @@ jobs:
       - run: pnpm format:check
 
       - run: pnpm build
+
+      - name: Cache Font
+        id: cache-font
+        uses: actions/cache@v6.1.0
+        with:
+          path: test/*/.astro/font-subset
+          key: font-${{ hashFiles('packages/astro-font-subset/**','test/**') }}
+          restore-keys: |
+            font-
 
       - run: pnpm --filter "./test/*" build
 
