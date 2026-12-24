@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/",
+  "$schema": "../node_modules/@changesets/config/schema.json",
   "baseBranch": "main",
   "access": "public",
   "format": "auto",
