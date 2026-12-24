@@ -38,5 +38,7 @@ jobs:
         with:
           version: pnpm run version
           publish: pnpm run release
+          title: "chore(release): version packages"
+          commit: "chore(release): version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

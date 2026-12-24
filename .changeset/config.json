@@ -6,7 +6,8 @@
   "changelog": [
     "@changesets/changelog-github",
     {
-      "repo": "c-c-epr/astro-font-subset"
+      "repo": "c-c-epr/astro-font-subset",
+      "template": "\n\n- {pull} {commit} {authors} - {summary}"
     }
   ],
   "commit": false,
