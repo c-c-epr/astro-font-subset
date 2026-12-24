@@ -29,8 +29,5 @@
   },
   "devDependencies": {
     "typescript": "^7.1.2"
-  },
-  "peerDependencies": {
-    "astro-font-subset": "workspace:^"
   }
 }

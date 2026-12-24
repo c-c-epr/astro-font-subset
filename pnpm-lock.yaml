@@ -228,10 +228,6 @@ importers:
         version: 7.1.2
 
   packages/frequency-jf7000:
-    dependencies:
-      astro-font-subset:
-        specifier: workspace:^
-        version: link:../astro-font-subset
     devDependencies:
       typescript:
         specifier: ^7.1.2
