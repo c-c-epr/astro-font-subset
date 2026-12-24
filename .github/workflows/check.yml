@@ -28,6 +28,8 @@ jobs:
 
       - run: pnpm build
 
+      - run: pnpm test:unit
+
       - name: Cache Font
         id: cache-font
         uses: actions/cache@v6.1.0

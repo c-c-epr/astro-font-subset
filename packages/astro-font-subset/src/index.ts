@@ -45,10 +45,25 @@ const NAME = "font-subset";
 const VIRTUAL_ID = `virtual:${NAME}.css`;
 
 function chunk<T>(array: T[], size: number): T[][] {
+  if (!Number.isInteger(size) || size <= 0) {
+    throw new RangeError("Pack size must be a positive integer.");
+  }
   const out: T[][] = [];
   for (let i = 0; i < array.length; i += size)
     out.push(array.slice(i, i + size));
   return out;
+}
+
+function validatePackSize(
+  fontName: string,
+  optionName: "packSize" | "rarePackSize",
+  value: number | undefined,
+) {
+  if (value !== undefined && (!Number.isInteger(value) || value <= 0)) {
+    throw new RangeError(
+      `Font "${fontName}" option "${optionName}" must be a positive integer.`,
+    );
+  }
 }
 
 function getFrequencyCoverage(
@@ -153,6 +168,10 @@ export default function fontSubset(
   options?: FontSubsetOptions,
 ): AstroIntegration {
   const fonts = options?.fonts ?? [];
+  for (const font of fonts) {
+    validatePackSize(font.name, "packSize", font.packSize);
+    validatePackSize(font.name, "rarePackSize", font.rarePackSize);
+  }
   let rootDir = "";
   let isDev = false;
   let buildAssets: string | undefined;
