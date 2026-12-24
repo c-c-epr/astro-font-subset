@@ -230,8 +230,8 @@ importers:
   packages/frequency-jf7000:
     dependencies:
       astro-font-subset:
-        specifier: ^0.3.0
-        version: 0.3.2(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1))
+        specifier: workspace:^
+        version: link:../astro-font-subset
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -1390,11 +1390,6 @@ packages:
     resolution: {integrity: sha512-TxdQ/E1xP7P6gq9Z5XHuLNpWzgOP2xz7aKyW3w2FDkIOkXbcyXh/C7of7E+NYIX3Ws2Oq+Aaliuwy/ewavH+UQ==}
     peerDependencies:
       astro: ^4.0.0-beta || ^5.0.0-beta || ^3.3.0 || ^6.0.0-beta || ^7.0.0
-
-  astro-font-subset@0.3.2:
-    resolution: {integrity: sha512-1Bfld5sed70JACenXvB0WfkuIhg+GKvAPzCApHQW5F7rTj9+9H2BVwACqXQtqvdd+scDz3F5ak3B1H3fZ5EfGg==}
-    peerDependencies:
-      astro: ^7.4.7
 
   astro@7.4.7:
     resolution: {integrity: sha512-fH54IOaCkZY1paEjygKn8CPfuJ3w8ns7PourcPML5AouJkQuTBqBQ2RbbIbBhutZbg2qn5se6Yl9DYybzqjC0Q==}
@@ -3412,12 +3407,6 @@ snapshots:
       astro: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
       rehype-expressive-code: 0.44.4
       url-extras: 0.1.0
-
-  astro-font-subset@0.3.2(astro@7.5.3(@types/node@26.6.12)(yaml@2.9.1)):
-    dependencies:
-      astro: 7.5.3(@types/node@26.6.12)(yaml@2.9.1)
-      fontkit: 3.1.1
-      subset-font: 2.10.0
 
   astro@7.4.7(@types/node@26.6.12)(yaml@2.9.1):
     dependencies:

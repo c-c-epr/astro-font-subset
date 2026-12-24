@@ -32,6 +32,6 @@
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "astro-font-subset": "^0.3.4"
+    "astro-font-subset": "workspace:^"
   }
 }

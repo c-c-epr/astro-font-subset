@@ -6,7 +6,7 @@
   "scripts": {
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "build": "pnpm --filter \"./packages/*\" build",
+    "build": "pnpm --filter @astro-font-subset/jf7000 build && pnpm --filter astro-font-subset build",
     "test:example": "pnpm --filter \"./test/*\" build",
     "changeset": "pnpm exec changeset",
     "version": "pnpm exec changeset version",
