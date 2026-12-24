@@ -18,7 +18,6 @@ export interface FontVariant {
   src: string;
   weight?: number;
   style?: string;
-  fontIndex?: number;
   variationAxes?: Record<string, number>;
 }
 
@@ -204,8 +203,7 @@ export default function fontSubset(
           continue;
         }
         const opened = fontkit.openSync(srcPath);
-        const face =
-          "fonts" in opened ? opened.fonts[variant.fontIndex ?? 0] : opened;
+        const face = "fonts" in opened ? opened.fonts[0] : opened;
         const charset = face.characterSet.filter((cp: number) => cp > 0);
         const packs = assignPacks(
           charset,
