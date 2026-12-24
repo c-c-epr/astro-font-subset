@@ -35,6 +35,6 @@ jobs:
           path: test/*/.astro/font-subset
           key: font-${{ hashFiles('packages/**/dist','test/**') }}
 
-      - run: pnpm --filter "./test/*" build
+      - run: pnpm test:example
 
       - run: pnpm --filter astro-font-subset publish --no-git-checks --dry-run

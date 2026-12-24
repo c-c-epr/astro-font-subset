@@ -7,6 +7,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "build": "pnpm --filter \"./packages/*\" build",
+    "test:example": "pnpm --filter \"./test/*\" build",
     "changeset": "pnpm exec changeset",
     "version": "pnpm exec changeset version",
     "release": "pnpm exec changeset publish"
