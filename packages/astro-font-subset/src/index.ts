@@ -98,7 +98,10 @@ export default function fontSubset(
   let logger: { info(message: string): void } | undefined;
   let cssPromise;
 
-  async function generateCss() {
+  async function generateCss(
+    resolveFontSource: (src: string) => Promise<string>,
+    addWatchFile: (filePath: string) => void,
+  ) {
     const cacheDir = path.join(rootDir, ".astro", NAME);
     const css = [];
     for (const font of fonts) {
@@ -106,7 +109,8 @@ export default function fontSubset(
       for (const variant of font.variants) {
         const weight = variant.weight ?? 400;
         const style = variant.style ?? "normal";
-        const srcPath = path.resolve(rootDir, variant.src);
+        const srcPath = await resolveFontSource(variant.src);
+        addWatchFile(srcPath);
         if (isDev) {
           // dev 直接用完整字型，不切包。路徑相對虛擬 CSS 所在目錄（.astro/），交給 Vite 解析
           const rel = path
@@ -211,7 +215,8 @@ export default function fontSubset(
         if (isRestart) cssPromise = undefined;
         for (const font of fonts) {
           for (const variant of font.variants) {
-            addWatchFile(path.resolve(rootDir, variant.src));
+            const rootRelativePath = path.resolve(rootDir, variant.src);
+            if (existsSync(rootRelativePath)) addWatchFile(rootRelativePath);
           }
         }
         const cssFile = path.join(rootDir, ".astro", `${NAME}.css`);
@@ -237,7 +242,27 @@ export default function fontSubset(
                 },
                 load(id) {
                   if (isFontCssId(id)) {
-                    cssPromise ??= generateCss();
+                    cssPromise ??= generateCss(
+                      async (src) => {
+                        const rootRelativePath = path.resolve(rootDir, src);
+                        if (existsSync(rootRelativePath)) {
+                          return rootRelativePath;
+                        }
+                        const resolved = await this.resolve(src);
+                        if (
+                          resolved &&
+                          !resolved.external &&
+                          !resolved.id.startsWith("\0") &&
+                          existsSync(resolved.id)
+                        ) {
+                          return resolved.id;
+                        }
+                        throw new Error(
+                          `Could not resolve font source "${src}". Use a path relative to the Astro project root or a TypeScript/Vite alias that resolves to a file.`,
+                        );
+                      },
+                      (filePath) => this.addWatchFile(filePath),
+                    );
                     return cssPromise;
                   }
                 },
