@@ -52,7 +52,7 @@ export interface FontSubsetOptions {
 
 const NAME = "font-subset";
 
-const VIRTUAL_ID = `virtual:${NAME}.css`;
+export const fontSubsetCss = `virtual:${NAME}.css`;
 
 function validatePackSize(
   fontName: string,
@@ -221,7 +221,7 @@ export default function fontSubset(
             .replace(/^\/@fs\//, "")
             .replace(/^\/(?=[A-Za-z]:[\\/])/, "");
           return (
-            pathname === VIRTUAL_ID ||
+            pathname === fontSubsetCss ||
             pathname === `/.astro/${NAME}.css` ||
             path.normalize(filePath) === cssFile
           );
@@ -267,7 +267,7 @@ export default function fontSubset(
           },
         });
         // CSS 走 Vite 打包成外部檔案，所有頁面共用同一份、共用快取
-        injectScript("page-ssr", `import ${JSON.stringify(VIRTUAL_ID)};`);
+        injectScript("page-ssr", `import ${JSON.stringify(fontSubsetCss)};`);
       },
       "astro:config:done": ({ config }) => {
         rootDir = fileURLToPath(config.root);
