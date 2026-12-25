@@ -1,5 +1,11 @@
 # astro-font-subset
 
+## 0.4.2
+
+### Patch Changes
+
+- [`d821d82`](https://github.com/c-c-epr/astro-font-subset/commit/d821d82a5b88e57e1a1c35e1551682248639c2a3) [@c-c-epr](https://github.com/c-c-epr) - Export the virtual stylesheet identifier for use in Starlight's `customCss`.
+
 ## 0.4.1
 
 ### Patch Changes
