@@ -62,6 +62,16 @@ body {
 
 在 dev 模式時會直接用完整字型不切包；build 時切包，並快取在 `.astro/font-subset/`，第二次 build 只切有變的包。
 
+## 字頻覆蓋率檢查
+
+可用命令列讀取字型檔，檢查套件內建 jf7000 預設字頻的覆蓋率：
+
+```bash
+npx font-subset coverage ./src/assets/fonts/my-font.ttf
+```
+
+也可使用 `astro-font-subset coverage <字型檔路徑>`。命令會輸出支援字數、覆蓋率、缺字數，以及最多 20 個缺字範例。字型路徑以執行命令時的目前目錄為基準。
+
 ## 範例
 
 - [最小 Astro 範例](./example/minimum/)

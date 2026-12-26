@@ -28,6 +28,10 @@
     "LICENSE",
     "CHANGELOG.md"
   ],
+  "bin": {
+    "astro-font-subset": "./dist/bin.js",
+    "font-subset": "./dist/bin.js"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepack": "pnpm run build"
