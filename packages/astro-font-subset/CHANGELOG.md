@@ -1,5 +1,11 @@
 # astro-font-subset
 
+## 0.4.4
+
+### Patch Changes
+
+- [`36b9797`](https://github.com/c-c-epr/astro-font-subset/commit/36b979739273b0baba873f70af39bee168f92563) [@c-c-epr](https://github.com/c-c-epr) - add @astrojs/starlight as optional peerDependencies
+
 ## 0.4.3
 
 ### Patch Changes
