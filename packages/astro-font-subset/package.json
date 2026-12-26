@@ -10,10 +10,14 @@
   "bugs": "https://github.com/c-c-epr/astro-font-subset/issues",
   "keywords": [
     "astro",
+    "astro-component",
     "astro-integration",
+    "withastro",
     "fonts",
     "font-subset",
-    "woff2"
+    "woff2",
+    "optimization",
+    "css"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
