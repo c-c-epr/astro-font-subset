@@ -2,9 +2,7 @@ packages:
   - packages/**
   - test/**
 
-allowBuilds:
-  esbuild: true
-  sharp: true
+allowBuilds: {}
 
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude: []
