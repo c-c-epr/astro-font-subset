@@ -223,6 +223,9 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      '@types/subset-font':
+        specifier: ^2.3.0
+        version: 2.3.0
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -1349,6 +1352,9 @@ packages:
 
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
+
+  '@types/subset-font@2.3.0':
+    resolution: {integrity: sha512-+u2CzLEE7ZReuBP0Mfz0tBydVZvWESmZpBbL7sc+J+qB9ImNp1QmOptMe28uXj2aRPDoQhQF3dubXMgwo56gIg==}
 
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
@@ -3529,6 +3535,10 @@ snapshots:
       undici-types: 8.9.0
 
   '@types/sax@1.2.7':
+    dependencies:
+      '@types/node': 26.6.12
+
+  '@types/subset-font@2.3.0':
     dependencies:
       '@types/node': 26.6.12
 
