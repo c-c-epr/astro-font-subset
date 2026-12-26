@@ -38,7 +38,13 @@
     "subset-font": "^2.10.0"
   },
   "peerDependencies": {
-    "astro": "^7.4.7"
+    "astro": "^7.4.7",
+    "@astrojs/starlight": ">=0.41.11 <=0.43"
+  },
+  "peerDependenciesMeta": {
+    "@astrojs/starlight": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
