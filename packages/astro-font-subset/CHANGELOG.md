@@ -1,5 +1,11 @@
 # astro-font-subset
 
+## 0.4.3
+
+### Patch Changes
+
+- [`d0737d6`](https://github.com/c-c-epr/astro-font-subset/commit/d0737d6a4e32a56f26be62ebce1d3d72afc2e06e) [@c-c-epr](https://github.com/c-c-epr) - Resolve font source paths through Astro and Vite, including TypeScript path aliases.
+
 ## 0.4.2
 
 ### Patch Changes
