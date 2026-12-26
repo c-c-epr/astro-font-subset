@@ -198,6 +198,9 @@ importers:
       '@changesets/config':
         specifier: ^4.1.0
         version: 4.1.0
+      astro-font-subset:
+        specifier: workspace:^
+        version: link:packages/astro-font-subset
       npm-check-updates:
         specifier: ^23.1.1
         version: 23.1.1

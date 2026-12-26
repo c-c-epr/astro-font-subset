@@ -17,6 +17,7 @@
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@changesets/config": "^4.1.0",
+    "astro-font-subset": "workspace:^",
     "npm-check-updates": "^23.1.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
