@@ -1,5 +1,11 @@
 # astro-font-subset
 
+## 0.4.5
+
+### Patch Changes
+
+- [`41dd17d`](https://github.com/c-c-epr/astro-font-subset/commit/41dd17d9a1106cbaae33dddb2636f1381f08111c) [@c-c-epr](https://github.com/c-c-epr) - add keywords
+
 ## 0.4.4
 
 ### Patch Changes
