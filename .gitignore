@@ -24,3 +24,7 @@ yarn-error.log*
 # Editor and OS files
 .idea/
 .DS_Store
+
+# cloudflare
+.cloudflare/
+worker-configuration.d.ts
