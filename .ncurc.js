@@ -1,12 +1,16 @@
 /** @type {import('npm-check-updates').RcOptions} */
+
+import packJson from "./package.json" with { type: "json" };
+const packManagerName = packJson.packageManager?.split("@")[0];
+
 export default {
   workspaces: true,
   root: true,
-  packageManager: "pnpm",
+  packageManager: packManagerName,
 
   filter: (packageName, semver) => {
     // 1. 保留 packageManager 欄位（如 "pnpm": "12.30.1" 或 packageManager: "pnpm@12.30.1"）
-    if (packageName === "pnpm") {
+    if (packageName === packManagerName) {
       return true;
     }
 
