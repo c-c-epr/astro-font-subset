@@ -1,6 +1,7 @@
 ---
 title: 參數怎麼選
 description: fontSubset、字型定義和字型變體的所有選項。
+tableOfContents: false
 ---
 
 ## 參數怎麼選
@@ -12,10 +13,10 @@ description: fontSubset、字型定義和字型變體的所有選項。
 - `fallbacks`：項目視為字型家族名稱，輸出時會自動加引號並跳脫特殊字元；通用家族（如 `sans-serif`）會保留為 CSS 關鍵字。傳入 `[]` 可不加 fallback。
 - 可變字型用 `variationAxes` 固定軸值，例如 `{ wght: 700 }`。注意有些字型 wght 預設不是 400，不寫會切出錯誤字重。
 
-## 推薦參數
+## 參數範例
 
-|         字型          | packSize | rarePackSize |  授權   |
-| :-------------------: | :------: | :----------: | :-----: |
-|   jf open 粉圓 2.1    |    50    |     100      | OFL 1.1 |
-| Cubic 11 (俐方體11號) |   100    |     200      | OFL 1.1 |
-|         芫荽          |    25    |      50      | OFL 1.1 |
+| 字型         |   `cssVariable` | `packSize` | `rarePackSize` | `fallbacks`                        | 授權    |
+| :----------- | --------------: | ---------: | -------------: | :--------------------------------- | ------- |
+| 芫荽         | `--font-iansui` |       `25` |           `50` | `["DFKai-SB", "BiauKai", "serif"]` | OFL 1.1 |
+| jf open 粉圓 |                 |       `50` |          `100` | `[]`                               | OFL 1.1 |
+| 俐方體 11 號 |                 |      `100` |          `200` | `[]`                               | OFL 1.1 |
