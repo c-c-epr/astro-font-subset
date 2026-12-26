@@ -1,0 +1,95 @@
+---
+title: 設定字型
+description: 設定多個字型家族、字重、fallback 與可變字型。
+---
+
+## 多個字型家族
+
+`fonts` 可包含多個字型家族。每個家族各自設定 CSS 變數、fallback 與字型變體：
+
+```js title="astro.config.mjs"
+fontSubset({
+  fonts: [
+    {
+      name: "Iansui",
+      cssVariable: "--font-iansui",
+      fallbacks: ["DFKai-SB", "BiauKai", "serif"],
+      packSize: 25,
+      rarePackSize: 50,
+      variants: [
+        {
+          weight: 400,
+          style: "normal",
+          src: "./src/assets/fonts/Iansui-Regular.ttf",
+        },
+      ],
+    },
+    {
+      name: "jf-openhuninn",
+      cssVariable: "--font-huninn",
+      fallbacks: ['"Microsoft JhengHei"', "sans-serif"],
+      packSize: 50,
+      rarePackSize: 100,
+      variants: [
+        {
+          weight: 400,
+          style: "normal",
+          src: "./src/assets/fonts/jf-openhuninn-2.1.ttf",
+        },
+      ],
+    },
+  ],
+});
+```
+
+使用對應的 CSS 變數選擇字型：
+
+```css
+body {
+  font-family: var(--font-iansui);
+}
+
+.sans {
+  font-family: var(--font-huninn);
+}
+```
+
+## 加入字重或樣式
+
+同一家族可以有多個 `variants`。請確定來源字型和宣告的 `weight`、`style` 相符：
+
+```js
+variants: [
+  {
+    weight: 400,
+    style: "normal",
+    src: "./src/assets/fonts/Example-Regular.ttf",
+  },
+  {
+    weight: 700,
+    style: "normal",
+    src: "./src/assets/fonts/Example-Bold.ttf",
+  },
+];
+```
+
+瀏覽器會依 CSS 的 `font-weight` 和 `font-style` 選擇相符的 `@font-face`。
+
+## 可變字型
+
+以 `variationAxes` 指定要輸出的軸值。常見的字重軸是 `wght`：
+
+```js
+{
+  weight: 700,
+  style: "normal",
+  src: "./src/assets/fonts/Example-Variable.ttf",
+  variationAxes: { wght: 700 },
+}
+```
+
+如果可變字型的預設軸值不是一般字重，請明確設定軸值，並讓 `weight` 與固定後的字重一致。
+
+## 字型集合檔
+
+若來源檔包含多個字型，可透過 `fontIndex` 選擇要處理的字型；索引從 `0` 開始。一般的 TTF/OTF 單字型檔不用設定。

@@ -1,8 +1,10 @@
 packages:
   - packages/**
   - test/**
+  - docs
 
-allowBuilds: {}
+allowBuilds:
+  workerd: true
 
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude: []

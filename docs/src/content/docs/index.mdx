@@ -1,0 +1,29 @@
+---
+title: Astro Font Subset
+description: 讓瀏覽器按需下載 CJK 字型子集的 Astro integration。
+template: splash
+hero:
+  tagline: 一個中日韓字體友善的 Astro 字型子集整合。將大型字型切成可快取的小包，瀏覽器只需下載頁面文字實際用到的字。
+  actions:
+    - text: 從零開始使用
+      link: /guides/getting-started/
+      icon: right-arrow
+editUrl: false
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="不必掃描頁面內容" icon="magnifier">
+    子集涵蓋字型字集，包含動態內容、之後新增的文字與使用者輸入。
+  </Card>
+  <Card title="字體任你選" icon="seti:font">
+    任何獲得授權的字型檔案皆可使用。
+  </Card>
+  <Card title="按需下載" icon="rocket">
+    瀏覽器依 `unicode-range` 載入實際用到的字型包；不同頁面可共用快取。
+  </Card>
+  <Card title="整站共用 CSS" icon="seti:css">
+    字型規則輸出為外部 CSS，不會把大量 `@font-face` 重複塞進每頁 HTML。
+  </Card>
+</CardGrid>

@@ -1,0 +1,62 @@
+---
+title: 搭配 Starlight
+description: 在 Starlight 文件站套用子集字型。
+---
+
+`astro-font-subset` 是 Astro integration，可以和 Starlight 一起註冊。以下示範在 Starlight 全站使用芫荽，並為特定內容套用其他字型。
+
+## 註冊 integrations
+
+```js title="astro.config.mjs"
+import starlight from "@astrojs/starlight";
+import { defineConfig } from "astro/config";
+import fontSubset, { fontSubsetCss } from "astro-font-subset";
+
+export default defineConfig({
+  integrations: [
+    fontSubset({
+      fonts: [
+        {
+          name: "Iansui",
+          cssVariable: "--font-iansui",
+          fallbacks: ["DFKai-SB", "BiauKai", "serif"],
+          variants: [
+            {
+              weight: 400,
+              style: "normal",
+              src: "./src/assets/fonts/Iansui-Regular.ttf",
+            },
+          ],
+        },
+      ],
+    }),
+    starlight({
+      title: "My Docs",
+      customCss: ["./src/styles/custom.css", fontSubsetCss],
+    }),
+  ],
+});
+```
+
+Starlight 不會自動載入 `astro-font-subset` 產生的虛擬 CSS。從套件匯入
+`fontSubsetCss` 並加入 `customCss`，Starlight 才會把字型規則納入全站樣式。
+
+## 設定 Starlight 字型
+
+在 Starlight 的自訂 CSS 中設定 `--sl-font`：
+
+```css title="src/styles/custom.css"
+:root {
+  --sl-font: var(--font-iansui);
+}
+```
+
+其他字型可用套件建立的 CSS 變數套用到特定內容：
+
+```css
+.font-huninn {
+  font-family: var(--font-huninn);
+}
+```
+
+Markdown 或 MDX 頁面可在需要的內容加上對應 class。更多字型設定請參閱[設定字型](/guides/configuring-fonts/)。
