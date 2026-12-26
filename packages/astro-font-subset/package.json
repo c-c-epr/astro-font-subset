@@ -8,6 +8,7 @@
     "directory": "packages/astro-font-subset"
   },
   "bugs": "https://github.com/c-c-epr/astro-font-subset/issues",
+  "homepage": "https://font-subset.ccepr.dev",
   "keywords": [
     "astro",
     "astro-component",

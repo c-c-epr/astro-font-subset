@@ -1,0 +1,22 @@
+{
+  "name": "docs",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "generate-types": "cf workers types"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/starlight": "^0.41.11",
+    "astro": "^7.5.3",
+    "astro-font-subset": "workspace:^",
+    "cf": "^1.4.0",
+    "sharp": "^0.35.6"
+  }
+}

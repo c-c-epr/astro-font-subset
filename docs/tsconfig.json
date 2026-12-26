@@ -1,0 +1,10 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": {
+      "@fonts/*": ["../.fonts/*"]
+    }
+  },
+  "include": ["**/*", ".astro/types.d.ts", "./.cloudflare/types/index.d.ts"],
+  "exclude": ["dist"]
+}

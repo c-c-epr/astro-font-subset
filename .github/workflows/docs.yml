@@ -1,0 +1,27 @@
+name: Docs
+
+on:
+  push:
+    paths-ignore:
+      - tese/
+  pull_request:
+    paths-ignore:
+      - tese/
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/setup@v3.2.0
+        with:
+          cache: true
+      - run: pnpm install --frozen-lockfile --prefer-offline
+      - run: pnpm build
+      - run: pnpm cf deploy --dry-run
+        working-directory: ./docs

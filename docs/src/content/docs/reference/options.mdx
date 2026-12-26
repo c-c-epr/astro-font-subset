@@ -1,0 +1,63 @@
+---
+title: 設定參考
+description: fontSubset、字型定義和字型變體的所有選項。
+---
+
+## `fontSubset(options?)`
+
+建立 Astro integration。
+
+```ts
+fontSubset({
+  fonts: [/* 字型定義 */],
+});
+```
+
+`options` 可省略；省略時不會建立任何字型規則。`fonts` 預設為空陣列。
+
+## 字型定義
+
+每個 `fonts` 項目代表一個 CSS 字型家族。
+
+| 選項           | 型別            | 必填 | 預設值           | 說明                                                                              |
+| -------------- | --------------- | :--: | ---------------- | --------------------------------------------------------------------------------- |
+| `name`         | `string`        |  是  | —                | CSS `font-family` 使用的字型名稱。                                                |
+| `cssVariable`  | `string`        |  是  | —                | 用來輸出字型堆疊的 CSS 自訂屬性名稱，例如 `--font-huninn`。                       |
+| `variants`     | `FontVariant[]` |  是  | —                | 要處理的字型檔與字型變體。                                                        |
+| `fallbacks`    | `string[]`      |  否  | `["sans-serif"]` | 字型載入失敗或缺字時使用的 CSS fallback 字型。                                    |
+| `packSize`     | `number`        |  否  | `100`            | 符號與字頻表常用字每包的字元數。                                                  |
+| `rarePackSize` | `number`        |  否  | `200`            | 字頻表外字元每包的字元數。                                                        |
+| `rare`         | `boolean`       |  否  | `true`           | 是否也為字頻表外字元產生子集。設為 `false` 時，這些字元會交由 fallback 字型顯示。 |
+| `display`      | `string`        |  否  | `"swap"`         | 輸出的 CSS `font-display` 值。                                                    |
+
+`cssVariable` 應包含 CSS 自訂屬性的 `--` 前綴。Fallback 項目是 CSS 字型堆疊片段；若名稱有空格，請自行加上引號，例如 `'"Microsoft JhengHei"'`。
+
+## 字型變體
+
+`variants` 的每個項目對應一個來源字型檔和一組字重/樣式設定。
+
+| 選項            | 型別                     | 必填 | 預設值     | 說明                                                                              |
+| --------------- | ------------------------ | :--: | ---------- | --------------------------------------------------------------------------------- |
+| `src`           | `string`                 |  是  | —          | 字型檔路徑，相對於 Astro 專案根目錄；也可使用解析至檔案的 TypeScript/Vite alias。 |
+| `weight`        | `number`                 |  否  | `400`      | CSS `font-weight`。                                                               |
+| `style`         | `string`                 |  否  | `"normal"` | CSS `font-style`。                                                                |
+| `fontIndex`     | `number`                 |  否  | `0`        | 字型集合檔中的字型索引；一般單字型檔不需設定。                                    |
+| `variationAxes` | `Record<string, number>` |  否  | `{}`       | 可變字型要固定的軸值，例如 `{ wght: 700 }`。                                      |
+
+同一字型家族可設定多個變體，例如 400 與 700 字重。每個變體應指向對應的來源檔；若來源為可變字型，使用 `variationAxes` 固定要輸出的軸值。
+
+例如，若 `tsconfig.json` 設定了 `"@fonts/*": ["./src/assets/fonts/*"]`，`src` 可寫成 `"@fonts/Iansui-Regular.ttf"`。套件會透過 Astro/Vite 解析 alias。
+
+## TypeScript 型別
+
+套件匯出 `FontSubsetOptions`、`FontDefinition` 與 `FontVariant` 型別，可用於 Astro 設定或共用設定模組：
+
+```ts
+import fontSubset, { type FontDefinition } from "astro-font-subset";
+
+const fonts: FontDefinition[] = [
+  // ...
+];
+
+fontSubset({ fonts });
+```

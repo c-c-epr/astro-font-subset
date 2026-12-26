@@ -1,0 +1,105 @@
+---
+title: 從零開始
+description: 建立一個 Astro 專案並開始使用 astro-font-subset。
+---
+
+import { Steps, Tabs, TabItem, FileTree } from "@astrojs/starlight/components";
+
+<Steps>
+
+0.  ### 建立 Astro 專案
+
+    <Tabs syncKey="package-ecosystem">
+
+      <TabItem label="npm" icon="npm" >
+
+    ```sh
+    npm create astro
+    ```
+
+      </TabItem>
+
+      <TabItem label="pnpm" icon="pnpm">
+
+    ```sh
+    pnpm create astro
+    ```
+
+    </TabItem>
+
+    </Tabs>
+
+1.  ### 安裝
+
+    將 `astro-font-subset` 安裝到你的專案
+
+    <Tabs syncKey="package-ecosystem">
+
+         <TabItem label="npm" icon="npm">
+
+          ```sh
+          npm run astro add astro-font-subset --yes
+          ```
+
+      </TabItem>
+
+         <TabItem label="pnpm" icon="pnpm">
+
+         ```sh
+         pnpm astro add astro-font-subset --yes
+         ```
+
+     </TabItem>
+
+    </Tabs>
+
+2.  ### 下載字體
+
+    以 [jf open 粉圓](https://github.com/justfont/open-huninn-font) 為例，
+    在其 [GitHub Release](https://github.com/justfont/open-huninn-font/releases/tag/v2.1) 下載 `jf-openhuninn-2.1.ttf`，
+    將 `jf-openhuninn-2.1.ttf` 放到專案的 `src/asset/fonts/` 下。
+
+3.  ### 設定字體
+
+    ```js {7-24}
+    // astro.config.mjs
+    import { defineConfig } from "astro/config";
+    import fontSubset from "astro-font-subset";
+
+    export default defineConfig({
+      integrations: [
+        fontSubset({
+          fonts: [
+            {
+              name: "jf-openhuninn",
+              cssVariable: "--font-huninn",
+              fallbacks: ["PingFang TC", '"Microsoft JhengHei"', "sans-serif"],
+              packSize: 50,
+              rarePackSize: 100,
+              variants: [
+                {
+                  weight: 400,
+                  style: "normal",
+                  src: "./src/assets/fonts/jf-openhuninn-2.1.ttf",
+                },
+              ],
+            },
+          ],
+        }),
+      ],
+    });
+    ```
+
+4.  ### 在 CSS 中使用
+
+    Integration 會建立 `cssVariable` 指定的 CSS 自訂屬性，不需要額外元件或在頁面手動載入 CSS：
+
+    ```css
+    body {
+      font-family: var(--font-huninn);
+    }
+    ```
+
+    CSS 變數的值包含字型名稱及設定的 fallback。查看[開發與 production build 的差異](/guides/development-and-build/)。
+
+</Steps>
