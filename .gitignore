@@ -28,3 +28,6 @@ yarn-error.log*
 # cloudflare
 .cloudflare/
 worker-configuration.d.ts
+
+# turbo
+.turbo/

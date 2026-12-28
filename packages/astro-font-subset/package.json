@@ -34,6 +34,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs",
     "prepack": "pnpm run build"
   },
   "dependencies": {
