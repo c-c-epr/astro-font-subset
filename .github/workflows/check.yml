@@ -42,7 +42,7 @@ jobs:
         id: cache-font
         uses: actions/cache@v6.1.0
         with:
-          path: test/*/.astro/font-subset
+          path: test/*/node_modules/.astro/font-subset
           key: font-${{ hashFiles('packages/**/dist','test/**') }}
 
       - run: pnpm test:example
