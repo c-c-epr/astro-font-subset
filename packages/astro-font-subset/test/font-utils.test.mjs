@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import test from "node:test";
 
 import {
@@ -7,6 +10,7 @@ import {
   createFontHash,
   createPackHash,
   getFrequencyCoverage,
+  isValidCacheFile,
   toUnicodeRange,
 } from "../dist/font-utils.js";
 
@@ -71,4 +75,25 @@ test("pack hash changes with source font, characters, or variation axes", () => 
   assert.notEqual(createPackHash("other-font-hash", "甲", { wght: 400 }), hash);
   assert.notEqual(createPackHash("font-hash", "乙", { wght: 400 }), hash);
   assert.notEqual(createPackHash("font-hash", "甲", { wght: 700 }), hash);
+  assert.notEqual(createPackHash("font-hash", "甲", { wght: 400 }, "2"), hash);
+});
+
+test("validates cache files by existence, file type, and size", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "font-subset-cache-"));
+  const validFile = path.join(directory, "valid.woff2");
+  const emptyFile = path.join(directory, "empty.woff2");
+
+  try {
+    await writeFile(validFile, "valid");
+    await writeFile(emptyFile, "");
+
+    assert.equal(await isValidCacheFile(validFile), true);
+    assert.equal(await isValidCacheFile(emptyFile), false);
+    assert.equal(
+      await isValidCacheFile(path.join(directory, "missing.woff2")),
+      false,
+    );
+  } finally {
+    await rm(directory, { recursive: true });
+  }
 });

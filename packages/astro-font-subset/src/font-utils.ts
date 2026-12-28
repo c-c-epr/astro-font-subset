@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
+import { stat } from "node:fs/promises";
 import { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
+
+export const CACHE_FORMAT = "1";
 
 export function chunk<T>(array: T[], size: number): T[][] {
   if (!Number.isInteger(size) || size <= 0) {
@@ -101,11 +104,23 @@ export function createPackHash(
   fontHash: string,
   chars: string,
   variationAxes: Record<string, number> = {},
+  cacheFormat = CACHE_FORMAT,
 ): string {
   return createHash("sha256")
     .update(fontHash)
     .update(chars)
     .update(JSON.stringify(variationAxes))
+    .update(cacheFormat)
     .digest("hex")
     .slice(0, 8);
+}
+
+export async function isValidCacheFile(filePath: string): Promise<boolean> {
+  try {
+    const file = await stat(filePath);
+    return file.isFile() && file.size > 0;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
+  }
 }

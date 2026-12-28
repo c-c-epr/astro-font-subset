@@ -14,6 +14,7 @@ import {
   createFontHash,
   createPackHash,
   getFrequencyCoverage,
+  isValidCacheFile,
   toUnicodeRange,
 } from "./font-utils.js";
 import {
@@ -163,7 +164,7 @@ export default function fontSubset(
             format: "woff2",
             unicodeRange: toUnicodeRange(pack),
           });
-          if (existsSync(outFile)) return rule;
+          if (await isValidCacheFile(outFile)) return rule;
           const subset = await subsetFont(fontBuffer, chars, {
             targetFormat: "woff2",
             variationAxes: variant.variationAxes,
