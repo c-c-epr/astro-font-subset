@@ -181,6 +181,16 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  astro-v7:
+    astro:
+      specifier: 7.4.7
+      version: 7.4.7
+  astro-v7:^:
+    astro:
+      specifier: ^7.4.7
+      version: 7.5.4
+
 overrides:
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   domutils@>=1.0.0 <=4.0.2: ^4.1.0
@@ -223,7 +233,7 @@ importers:
         specifier: '>=0.41.11 <=0.43'
         version: 0.43.4(astro@7.5.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(typescript@7.1.2)
       astro:
-        specifier: ^7.4.7
+        specifier: catalog:astro-v7:^
         version: 7.5.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       fontkit:
         specifier: ^3.1.1
@@ -272,7 +282,7 @@ importers:
   test/minimum-v7:
     dependencies:
       astro:
-        specifier: 7.4.7
+        specifier: catalog:astro-v7
         version: 7.4.7(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       astro-font-subset:
         specifier: workspace:^

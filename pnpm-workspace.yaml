@@ -18,3 +18,13 @@ trustPolicyExclude: []
 trustPolicyExcludePrune: true
 
 blockExoticSubdeps: true
+
+catalog:
+  unused: prune
+  entries: {}
+
+catalogs:
+  astro-v7:
+    astro: 7.4.7
+  astro-v7:^:
+    astro: ^7.4.7

@@ -43,7 +43,7 @@
     "subset-font": "^2.10.0"
   },
   "peerDependencies": {
-    "astro": "^7.4.7",
+    "astro": "catalog:astro-v7:^",
     "@astrojs/starlight": ">=0.41.11 <=0.43"
   },
   "peerDependenciesMeta": {
