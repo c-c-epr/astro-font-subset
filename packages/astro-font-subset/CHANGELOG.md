@@ -1,5 +1,17 @@
 # astro-font-subset
 
+## 0.5.0
+
+### Minor Changes
+
+- [`869b46e`](https://github.com/c-c-epr/astro-font-subset/commit/869b46eb31a4e3bdd80f22a3d9f2a275e8bd0159) [@c-c-epr](https://github.com/c-c-epr) - move cache path from `.astro/font-subset` to `node_modules/.astro/font-subset`
+
+### Patch Changes
+
+- [`41dd17d`](https://github.com/c-c-epr/astro-font-subset/commit/41dd17d9a1106cbaae33dddb2636f1381f08111c) [@c-c-epr](https://github.com/c-c-epr) - add keywords
+
+- [`ad787e1`](https://github.com/c-c-epr/astro-font-subset/commit/ad787e1284774c3785dfbd823706492edb3edeea) [@c-c-epr](https://github.com/c-c-epr) - add cache format and file integrity checks
+
 ## 0.4.4
 
 ### Patch Changes
