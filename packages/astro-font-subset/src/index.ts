@@ -102,7 +102,8 @@ export default function fontSubset(
     resolveFontSource: (src: string) => Promise<string>,
     addWatchFile: (filePath: string) => void,
   ) {
-    const cacheDir = path.join(rootDir, ".astro", NAME);
+    const cacheDir = path.join(rootDir, "node_modules", ".astro", NAME);
+    const cssDir = path.join(rootDir, ".astro");
     const css = [];
     for (const font of fonts) {
       const slug = font.name.replace(/[^\w-]+/g, "-");
@@ -148,9 +149,13 @@ export default function fontSubset(
           const hash = createPackHash(fontHash, chars, variant.variationAxes);
           const fileName = `${slug}-${weight}-${style}-${String(i).padStart(3, "0")}-${hash}.woff2`;
           const outFile = path.join(cacheDir, fileName);
+          const cacheUrl = path
+            .relative(cssDir, outFile)
+            .split(path.sep)
+            .join("/");
           const rule = createFontFaceRule({
             familyName: font.name,
-            src: `./${NAME}/${fileName}`,
+            src: `./${cacheUrl}`,
             weight,
             style,
             display: font.display ?? "swap",

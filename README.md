@@ -74,7 +74,7 @@ body {
 
 > [!NOTE]
 > dev 模式時會直接用完整字型不切包  
-> build 模式切包時，會快取在 `.astro/font-subset/`，第二次 build 只切有變的包。
+> build 模式切包時，會快取在 `node_modules/.astro/font-subset/`，第二次 build 只切有變的包。
 
 ## Packages
 
