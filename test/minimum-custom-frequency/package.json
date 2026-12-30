@@ -9,8 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.3",
-    "astro-font-subset": "workspace:^",
-    "@astro-font-subset/jf7000": "workspace:^"
+    "@astro-font-subset/jf7000": "workspace:^",
+    "astro": "^7.5.4",
+    "astro-font-subset": "workspace:^"
   }
 }
