@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.3",
+    "astro": "^7.5.4",
     "astro-font-subset": "workspace:^",
     "tailwindcss": "^4.3.5"
   }
