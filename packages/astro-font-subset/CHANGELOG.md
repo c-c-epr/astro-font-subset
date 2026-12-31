@@ -1,5 +1,11 @@
 # astro-font-subset
 
+## 0.6.0
+
+### Minor Changes
+
+- [`1d9fb4e`](https://github.com/c-c-epr/astro-font-subset/commit/1d9fb4ece7019bdbc8a06a07b3e4105665bb5f1c) [@c-c-epr](https://github.com/c-c-epr) - 改用內建的字頻表，移除有授權問題的 `@astro-font-subset/jf7000`
+
 ## 0.5.0
 
 ### Minor Changes
