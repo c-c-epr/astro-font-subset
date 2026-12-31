@@ -38,7 +38,6 @@
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "@astro-font-subset/jf7000": "workspace:^",
     "fontkit": "^3.1.1",
     "subset-font": "^2.10.0"
   },

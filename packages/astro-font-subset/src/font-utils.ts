@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { stat } from "node:fs/promises";
-import { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
+import { defaultFrequency } from "./index.js";
 
 export const CACHE_FORMAT = "1";
 

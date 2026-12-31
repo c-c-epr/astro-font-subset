@@ -22,8 +22,8 @@ import {
   createRootFontRule,
   validateFontCssDefinition,
 } from "./css-utils.js";
-import { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
-export { jf7000Frequency as defaultFrequency } from "@astro-font-subset/jf7000";
+import { defaultFrequency } from "./frequency.js";
+export { defaultFrequency } from "./frequency.js";
 import type { AstroIntegration } from "astro";
 
 export interface FontVariant {

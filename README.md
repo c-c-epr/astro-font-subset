@@ -98,5 +98,3 @@ astro-font-subset 選擇繞過 Fonts API：產生一份全站共用的外部 CSS
 ## 授權
 
 MIT。
-
-注意，目前版本預設使用的字頻表 (jf7000) 有其額外授權條款 (CC-BY-SA-4.0)。
