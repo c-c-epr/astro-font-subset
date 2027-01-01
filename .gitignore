@@ -29,9 +29,6 @@ yarn-error.log*
 .cloudflare/
 worker-configuration.d.ts
 
-# turbo
-.turbo/
-
 # nx
 .nx/cache
 .nx/workspace-data

@@ -6,10 +6,10 @@
   "scripts": {
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "build": "turbo run build --filter=\"./packages/**\"",
-    "test": "turbo run test",
-    "test:unit": "turbo run test --filter=astro-font-subset",
-    "test:example": "turbo run build --filter=\"./test/*\"",
+    "build": "nx run-many -t build -p \"astro-font-subset,@astro-font-subset/jf7000\"",
+    "test": "nx run-many -t test",
+    "test:unit": "nx run astro-font-subset:test",
+    "test:example": "nx run-many -t build -p \"minimum-custom-frequency,minimum-latest,minimum-v7,starlight-example,tailwind-example\"",
     "changeset": "pnpm exec changeset",
     "version": "pnpm exec changeset version",
     "release": "pnpm exec changeset publish"
@@ -22,8 +22,7 @@
     "npm-check-updates": "^23.1.1",
     "nx": "24.2.1",
     "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^1.1.2",
-    "turbo": "^2.11.18"
+    "prettier-plugin-astro": "^1.1.2"
   },
   "packageManager": "pnpm@12.31.0"
 }
