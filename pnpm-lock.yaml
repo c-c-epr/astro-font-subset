@@ -218,7 +218,7 @@ importers:
         specifier: ^23.1.1
         version: 23.1.1
       playwright:
-        specifier: ^1.66.1
+        specifier: 1.66.1
         version: 1.66.1
       prettier:
         specifier: ^3.10.3
