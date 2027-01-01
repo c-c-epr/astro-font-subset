@@ -2,7 +2,8 @@ packages:
   - packages/**
   - test/**
 
-allowBuilds: {}
+allowBuilds:
+  nx: false
 
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude: []
