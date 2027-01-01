@@ -21,7 +21,7 @@
     "@playwright/test": "^1.66.1",
     "astro-font-subset": "workspace:^",
     "npm-check-updates": "^23.1.1",
-    "playwright": "^1.66.1",
+    "playwright": "1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "turbo": "^2.11.19"
