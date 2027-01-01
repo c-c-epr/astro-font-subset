@@ -1,0 +1,60 @@
+name: Visual Regression Test
+on: [push, pull_request]
+
+jobs:
+  visual-test:
+    runs-on: ubuntu-latest
+    # 使用官方預裝瀏覽器與字型的容器，確保每次環境完全一致
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: pnpm/setup@v3.2.0
+        with:
+          cache: true
+      - name: 安裝相依套件
+        run: pnpm install
+
+      - run: pnpm build
+
+      - run: pnpm build && pnpm build && pnpm preview --background
+        working-directory: test/minimum-latest
+
+      - name: 檢查或產生視覺基準圖
+        id: visual-baseline
+        shell: bash
+        run: |
+          snapshot="e2e/visual.spec.ts-snapshots/homepage-linux.png"
+          if [ -f "$snapshot" ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+            pnpm playwright test --update-snapshots
+          fi
+
+      - name: 上傳新產生的視覺基準圖
+        if: always() && steps.visual-baseline.outputs.missing == 'true'
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: visual-snapshot-baseline
+          path: e2e/visual.spec.ts-snapshots/homepage-linux.png
+          if-no-files-found: warn
+
+      - name: 提醒提交視覺基準圖
+        if: success() && steps.visual-baseline.outputs.missing == 'true'
+        run: |
+          echo "下載 visual-snapshot-baseline artifact，將 homepage-linux.png 加入 e2e/visual.spec.ts-snapshots/，然後重新執行 CI。"
+          exit 1
+
+      - name: 執行視覺截圖比對
+        if: steps.visual-baseline.outputs.missing != 'true'
+        run: pnpm playwright test
+
+      - name: 上傳差異對照報告（僅在比對失敗時）
+        if: failure()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: visual-diff-report
+          path: test-results/
+          if-no-files-found: warn
