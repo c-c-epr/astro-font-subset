@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@astro-font-subset/jf7000": "workspace:^",
-    "astro": "^7.5.7",
+    "astro": "^7.5.8",
     "astro-font-subset": "workspace:^"
   }
 }
